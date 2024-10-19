@@ -2,7 +2,7 @@ If [manually converting mp3s and hand-editing JSON](Manual-Resource---Data-Pack-
 provides an alternative** in the form of a stand-alone and portable (read: no installation or
 setup required) resource pack generator.
 
-#### Installation
+## Installation
 
 1. Download the executable from [the release page](https://github.com/OpenBagTwo/FoxNap/releases)
    that matches your operating system and your version of the mod.
@@ -13,7 +13,7 @@ setup required) resource pack generator.
 
 You can also [build the generator from source](#building-the-resource-pack-generator-from-source).
 
-#### Generating Resource and Data Packs
+## Generating Resource and Data Packs
 
 Place the generator executable in an empty folder, then move any music you
 want to turn into records into that folder. **There is no limit** to the
@@ -40,7 +40,7 @@ new files in your current directory:
 - `foxnap.yaml` needs to go into your Minecraft `config` folder. This tells the game how many
   music discs to enable for you.
 
-#### Advanced Options: Command-Line Options
+## Advanced Options: Command-Line Options
 
 You can also run the generator from the command-line, which will give you access to a bunch of
 additional customization options, such as setting the directories to search for music or the
@@ -54,7 +54,7 @@ $ ./FoxNapRPG --help
 
 from the folder where you saved the generator executable.
 
-#### Advanced Options: Spec File
+## Advanced Options: Spec File
 
 The Resource Pack Generator also allows you to finely tune the resource pack generation
 behavior via a configuration file. The pack generator currently supports the following formats:
@@ -79,3 +79,25 @@ flag, _e.g._
 $ ./FoxNapRPG -i /path/to/my/music -s track_specs.csv
 ```
 
+## Building the Resource Pack Generator from Source
+
+You can also build the generator from source.
+
+1. Clone this repo
+1. [Download](https://ffmpeg.org/download.html) or install a version of `ffmpeg` that can decode
+   files from your music library and that has support for encoding using `libvorbis`. Put the
+   executable (or symbolic links to the executable) in the `foxnap_rpg/bin` folder.
+1. Create and activate a virtual environment using python 3.10 or above
+    1. If you have a [`conda`-based](https://docs.conda.io/en/latest/) environment and package
+       manager installed on your
+       system, such as [mambaforge](https://github.com/conda-forge/miniforge#mambaforge), you can
+       use the project's
+       dedicated dev/build environment, creatable from the repo root via
+       `mamba env create -f environment.yml` (substitute `conda` for `mamba` as needed)
+1. From the repo's root, with your virtual environment activated, run `python -m pip install .`
+1. At this point, you have two options:
+    1. Use FoxNap as a python package, with `$ FoxNapRPG` available from the command line
+    1. Create a stand-alone executable using [`pyinstaller`](https://pyinstaller.org/en/stable/) (
+       included in the `conda`
+       environment). The scripts `./rpg-build.sh` for \*nix or `.\rpg-build.bat` for Windows are
+       available for reference.
