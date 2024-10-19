@@ -79,6 +79,8 @@ flag, _e.g._
 $ ./FoxNapRPG -i /path/to/my/music -s track_specs.csv
 ```
 
+[Example spec files can be found here.](Example-Spec-Files)
+
 ## Building the Resource Pack Generator from Source
 
 You can also build the generator from source.
