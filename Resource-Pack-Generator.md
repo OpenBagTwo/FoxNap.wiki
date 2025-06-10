@@ -11,7 +11,19 @@ setup required) resource pack generator.
    you can do this from a terminal by running `chmod u+x /path/to/FoxNapRPG` or by
    going into Properties in most file managers).
 
-You can also [build the generator from source](#building-the-resource-pack-generator-from-source).
+Additionally, if you already have [ffmpeg](https://ffmpeg.org/) installed on your system, you
+can install `FoxNapRPG` as a command-line utility using [pipx](https://pipx.pypa.io/stable/):
+
+```bash
+$ pipx install git+https://github.com/OpenBagTwo/FoxNap
+```
+
+_to uninstall, the command is:_
+```bash
+$ pipx uninstall foxnap_rpg
+```
+
+Finally, you can also [build the generator from source](#building-the-resource-pack-generator-from-source).
 
 ## Generating Resource and Data Packs
 
